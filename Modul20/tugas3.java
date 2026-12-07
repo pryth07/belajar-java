@@ -1,21 +1,47 @@
 package Modul20;
 import java.util.Scanner;
 public class tugas3 {
-    static int[] datasetA = {42, 15, 78, 23, 56, 91, 34, 67, 10, 85};
+    static int[] datasetA = {10,20,30,40,50,60,70,80,90,100};
     static int[] datasetB = {1, 2, 3, 4, 5, 6, 7, 8, 9, 1000};
     static int[] datasetC = bilanganPrima(1000);
-    static int[] urutA = datasetA.clone();
     static int jumPerLS, jumPerBS, jumPerIS,
     target, indexLS, indexBS, indexIS;
+    static String input;
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Masukkan target: ");
-        target = sc.nextInt();
+        System.out.println("Dataset A - merata: [10,20,30,40,50,60,70,80,90,100]");
+        System.out.println("Dataset B - tidak merata: [1,2,3,4,5,6,7,8,9,1000]");
+        System.out.println("Dataset C - 1.000 bilangan prima");
+        System.out.print("Masukkan dataset (A/B/C): ");
+        input = sc.next().toLowerCase();
+        switch (input){
+            case "a":{
+                System.out.print("Masukkan target: ");
+                target = sc.nextInt();
+                indexLS = linearSearch(datasetA, target);
+                indexBS = binarySearch(datasetA, target);
+                indexIS = interpolationSearch(datasetA, target);
+                break;
+            }
+            case "b":{
+                System.out.print("Masukkan target: ");
+                target = sc.nextInt();
+                indexLS = linearSearch(datasetB, target);
+                indexBS = binarySearch(datasetB, target);
+                indexIS = interpolationSearch(datasetB, target);
+                break;
+            }
+            case "c":{
+                System.out.print("Masukkan target: ");
+                target = sc.nextInt();
+                indexLS = linearSearch(datasetC, target);
+                indexBS = binarySearch(datasetC, target);
+                indexIS = interpolationSearch(datasetC, target);
+                break;
+            }
+            default: System.out.println("Pilihan invalid"); break;
+        }
         sc.close();
-        indexLS = linearSearch(datasetA, target);
-        urutA(urutA);
-        indexBS = binarySearch(urutA, target);
-        indexIS = interpolationSearch(urutA, target);
         printArray();
     }
     static void printArray(){
@@ -67,18 +93,6 @@ public class tugas3 {
             else high = pos - 1;
         }
         return -1;
-    }
-    static void urutA(int[] data){
-        for (int i = 1; i < data.length; i++) {
-            int key = data[i];
-            int j = i - 1;
-            while (j >= 0) {
-                if (data[j] <= key) break;
-                data[j + 1] = data[j];
-                j--;
-            }
-            data[j + 1] = key;
-        }
     }
     static int[] bilanganPrima(int jumlah) {
         int[] bilPrima = new int[jumlah];
